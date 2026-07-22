@@ -1,0 +1,229 @@
+
+<h2 class="sr-only">Générateur de texte académique universitaire en français</h2>
+<style>
+.skel{background:var(--surface-0);animation:sk 1.1s ease-in-out alternate infinite;}
+@keyframes sk{to{opacity:.25}}
+.chip{background:var(--surface-1);border:0.5px solid var(--border-strong);color:var(--text-secondary);padding:4px 11px;border-radius:20px;font-size:12px;cursor:pointer;font-family:var(--font-sans);}
+.chip.on{background:var(--bg-accent);border-color:var(--border-accent);color:var(--text-accent);}
+.lb{background:var(--surface-1);border:0.5px solid var(--border-strong);color:var(--text-secondary);padding:8px 4px;border-radius:var(--radius);font-size:11px;cursor:pointer;font-family:var(--font-sans);text-align:center;width:100%;}
+.lb.on{background:var(--bg-accent);border-color:var(--border-accent);color:var(--text-accent);}
+</style>
+
+<div style="border:0.5px solid var(--border);border-radius:12px;overflow:hidden;">
+
+  <div style="background:var(--surface-1);border-bottom:0.5px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:12px;">
+    <div style="width:30px;height:30px;border-radius:var(--radius);background:var(--bg-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <i class="ti ti-writing" aria-hidden="true" style="font-size:15px;color:var(--text-accent);"></i>
+    </div>
+    <div>
+      <div style="font-size:14px;font-weight:500;color:var(--text-primary);font-family:var(--font-voice);">ScribeAcadémique</div>
+      <div style="font-size:11px;color:var(--text-muted);">Rédaction de mémoire universitaire</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:250px 1fr;">
+
+    <div style="background:var(--surface-1);border-right:0.5px solid var(--border);padding:16px 14px;display:flex;flex-direction:column;gap:13px;">
+
+      <div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:500;letter-spacing:.7px;margin-bottom:5px;">SECTION DU MÉMOIRE</div>
+        <select id="secSel" style="width:100%;font-size:13px;">
+          <option value="introduction">Introduction</option>
+          <option value="revue">Revue de la littérature</option>
+          <option value="problematique">Problématique</option>
+          <option value="cadre">Cadre théorique</option>
+          <option value="methodologie">Méthodologie</option>
+          <option value="analyse">Analyse et résultats</option>
+          <option value="discussion">Discussion</option>
+          <option value="conclusion">Conclusion</option>
+        </select>
+      </div>
+
+      <div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:500;letter-spacing:.7px;margin-bottom:5px;">THÈME / CONTEXTE <span style="color:var(--text-danger);">*</span></div>
+        <textarea id="topicIn" rows="5" placeholder="Ex : Impact des outils de simulation sur la compréhension du volcanisme en classe de 4ème au Sénégal..." style="width:100%;font-size:12px;line-height:1.5;resize:vertical;font-family:var(--font-sans);"></textarea>
+      </div>
+
+      <div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:500;letter-spacing:.7px;margin-bottom:6px;">NATURE DU CONTENU</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          <button class="chip on" data-v="description" onclick="pickChip(this)">Description</button>
+          <button class="chip" data-v="analyse" onclick="pickChip(this)">Analyse</button>
+          <button class="chip" data-v="synthese" onclick="pickChip(this)">Synthèse</button>
+          <button class="chip" data-v="argumentation" onclick="pickChip(this)">Argumentation</button>
+          <button class="chip" data-v="transition" onclick="pickChip(this)">Transition</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:500;letter-spacing:.7px;margin-bottom:6px;">VOLUME SOUHAITÉ</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+          <button class="lb" data-v="court" onclick="pickLen(this)">Court<br><span style="font-size:9px;opacity:.7;">2-3 phrases</span></button>
+          <button class="lb on" data-v="moyen" onclick="pickLen(this)">Moyen<br><span style="font-size:9px;opacity:.7;">1 paragraphe</span></button>
+          <button class="lb" data-v="long" onclick="pickLen(this)">Développé<br><span style="font-size:9px;opacity:.7;">2 paragraphes</span></button>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:500;letter-spacing:.7px;margin-bottom:5px;">INSTRUCTIONS COMPLÉMENTAIRES</div>
+        <textarea id="extraIn" rows="2" placeholder="Ex : Mentionner des données quantitatives, citer des théoriciens..." style="width:100%;font-size:12px;line-height:1.5;resize:none;font-family:var(--font-sans);"></textarea>
+      </div>
+
+      <button id="genBtn" onclick="doGen()" style="width:100%;padding:10px 14px;border-radius:var(--radius);background:var(--fill-brand);color:var(--on-brand);border:none;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:7px;margin-top:4px;">
+        <i class="ti ti-wand" aria-hidden="true" style="font-size:15px;"></i>
+        Générer le texte
+      </button>
+
+    </div>
+
+    <div style="background:var(--surface-2);display:flex;flex-direction:column;">
+
+      <div style="border-bottom:0.5px solid var(--border);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;min-height:42px;">
+        <span style="font-size:10px;color:var(--text-muted);font-weight:500;letter-spacing:.7px;">TEXTE GÉNÉRÉ</span>
+        <div id="acts" style="display:flex;gap:6px;"></div>
+      </div>
+
+      <div id="outBody" style="padding:26px 22px;min-height:380px;">
+
+        <div id="empState" style="min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;">
+          <i class="ti ti-file-description" aria-hidden="true" style="font-size:40px;color:var(--text-muted);opacity:.25;"></i>
+          <div style="font-family:var(--font-voice);font-size:18px;color:var(--text-secondary);">Prêt à rédiger</div>
+          <div style="font-size:12px;color:var(--text-muted);max-width:220px;line-height:1.65;">Configurez votre section, saisissez votre thème et cliquez sur « Générer ».</div>
+        </div>
+
+        <div id="ldState" style="display:none;">
+          <div class="skel" style="height:11px;width:36%;border-radius:4px;margin-bottom:20px;"></div>
+          <div class="skel" style="height:14px;width:100%;border-radius:4px;margin-bottom:9px;"></div>
+          <div class="skel" style="height:14px;width:93%;border-radius:4px;margin-bottom:9px;"></div>
+          <div class="skel" style="height:14px;width:86%;border-radius:4px;margin-bottom:9px;"></div>
+          <div class="skel" style="height:14px;width:100%;border-radius:4px;margin-bottom:9px;"></div>
+          <div class="skel" style="height:14px;width:74%;border-radius:4px;margin-bottom:22px;"></div>
+          <div class="skel" style="height:14px;width:100%;border-radius:4px;margin-bottom:9px;"></div>
+          <div class="skel" style="height:14px;width:88%;border-radius:4px;margin-bottom:9px;"></div>
+          <div class="skel" style="height:14px;width:58%;border-radius:4px;"></div>
+        </div>
+
+        <div id="doneState" style="display:none;">
+          <div id="secTag" style="font-size:10px;color:var(--text-accent);font-weight:500;letter-spacing:1.2px;margin-bottom:14px;padding-bottom:11px;border-bottom:0.5px solid var(--border);"></div>
+          <div id="outTxt" style="font-family:var(--font-voice);font-size:16px;line-height:1.88;color:var(--text-primary);border-left:2px solid var(--border-accent);padding-left:18px;border-radius:0;"></div>
+          <div id="wcnt" style="font-size:11px;color:var(--text-muted);margin-top:14px;padding-top:11px;border-top:0.5px solid var(--border);display:flex;align-items:center;gap:8px;"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var ct='description', lt='moyen';
+var secs={introduction:'Introduction',revue:'Revue de la littérature',problematique:'Problématique',cadre:'Cadre théorique',methodologie:'Méthodologie',analyse:'Analyse et résultats',discussion:'Discussion',conclusion:'Conclusion'};
+var cts={description:'descriptif',analyse:'analytique',synthese:'synthétique',argumentation:'argumentatif',transition:'transitionnel'};
+var lens={
+  court:'Génère 2 à 3 phrases uniquement. Sois concis et précis.',
+  moyen:'Génère exactement un paragraphe complet et bien structuré (5 à 8 phrases).',
+  long:'Génère deux paragraphes distincts, complets et logiquement liés (10 à 14 phrases au total). Sépare les deux paragraphes par une ligne vide.'
+};
+
+function pickChip(el){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});el.classList.add('on');ct=el.dataset.v;}
+function pickLen(el){document.querySelectorAll('.lb').forEach(function(b){b.classList.remove('on');});el.classList.add('on');lt=el.dataset.v;}
+
+function sw(s){
+  document.getElementById('empState').style.display=s==='emp'?'flex':'none';
+  document.getElementById('ldState').style.display=s==='ld'?'block':'none';
+  document.getElementById('doneState').style.display=s==='done'?'block':'none';
+}
+
+function setActs(show){
+  var a=document.getElementById('acts');
+  if(!show){a.innerHTML='';return;}
+  a.innerHTML='<button onclick="clrOut()" style="background:transparent;border:0.5px solid var(--border-strong);color:var(--text-secondary);padding:5px 10px;border-radius:var(--radius);font-size:11px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:4px;"><i class=\'ti ti-x\' style=\'font-size:12px;\' aria-hidden=\'true\'></i>Effacer</button>'
+  +'<button id="cpBt" onclick="doCopy()" style="background:transparent;border:0.5px solid var(--border-strong);color:var(--text-secondary);padding:5px 10px;border-radius:var(--radius);font-size:11px;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;gap:4px;"><i class=\'ti ti-copy\' style=\'font-size:12px;\' aria-hidden=\'true\'></i>Copier</button>';
+}
+
+function clrOut(){sw('emp');setActs(false);}
+
+function doCopy(){
+  var txt=document.getElementById('outTxt').innerText;
+  navigator.clipboard.writeText(txt).then(function(){
+    var b=document.getElementById('cpBt');
+    b.innerHTML='<i class=\'ti ti-check\' style=\'font-size:12px;\' aria-hidden=\'true\'></i>Copié';
+    b.style.color='var(--text-success)';b.style.borderColor='var(--border-success)';b.style.background='var(--bg-success)';
+    setTimeout(function(){
+      b.innerHTML='<i class=\'ti ti-copy\' style=\'font-size:12px;\' aria-hidden=\'true\'></i>Copier';
+      b.style.color='var(--text-secondary)';b.style.borderColor='var(--border-strong)';b.style.background='transparent';
+    },2200);
+  });
+}
+
+async function doGen(){
+  var topic=document.getElementById('topicIn').value.trim();
+  if(!topic){
+    var t=document.getElementById('topicIn');
+    t.style.borderColor='var(--border-danger)';t.focus();
+    setTimeout(function(){t.style.borderColor='';},2000);
+    return;
+  }
+  var sec=document.getElementById('secSel').value;
+  var extra=document.getElementById('extraIn').value.trim();
+  var btn=document.getElementById('genBtn');
+  btn.disabled=true;btn.style.opacity='.5';
+  btn.innerHTML='<i class="ti ti-dots" aria-hidden="true" style="font-size:15px;"></i> Génération en cours...';
+  sw('ld');setActs(false);
+
+  var userMsg='Rédige un passage de mémoire universitaire pour la section "'
+    +secs[sec]+'" sur le thème suivant : "'+topic+'".\n\nNature du contenu : passage '
+    +cts[ct]+'.\n'+lens[lt]
+    +(extra?'\nInstructions complémentaires : '+extra:'')
+    +'\n\nProduis uniquement le texte académique. Commence directement par le contenu, sans titre, sans commentaire introductif.';
+
+  var sysprompt='Tu es un expert en rédaction académique universitaire française, spécialisé dans les mémoires de master et de doctorat en sciences sociales, sciences de l\'éducation et sciences naturelles.\n\n'
+    +'RÈGLES ABSOLUES ET INVIOLABLES :\n'
+    +'1. Niveau de langue : académique universitaire soutenu, précis et rigoureux (niveau master ou doctorat)\n'
+    +'2. INTERDICTION TOTALE d\'utiliser le tiret long (—) ou tout tiret d\'incise dans le texte\n'
+    +'3. INTERDICTION de répéter le même mot ou la même expression dans un intervalle inférieur à trois phrases\n'
+    +'4. INTERDICTION de répéter la même structure syntaxique deux fois consécutives\n'
+    +'5. Varier obligatoirement les connecteurs logiques, sans jamais répéter le même dans un même paragraphe. Exemples : ainsi, dès lors, par ailleurs, en outre, de surcroît, à cet égard, il s\'ensuit que, force est de constater que, dans cette perspective, eu égard à ces éléments, à la lumière de ces données, il convient de souligner que, on peut dès lors affirmer que, partant de ce constat, c\'est pourquoi, à titre d\'illustration, en définitive, à ce titre, il ressort de cette analyse que...\n'
+    +'6. Alterner les structures syntaxiques : phrases simples, complexes, passives, infinitives, participiales et nominalisées\n'
+    +'7. Privilégier les nominalisations : l\'analyse révèle, la mise en évidence de, l\'examen des données indique, la confrontation de ces résultats permet de constater, l\'exploitation du corpus montre...\n'
+    +'8. Alterner la voix active et la voix passive selon la fluidité du propos\n'
+    +'9. Ton strictement neutre, objectif et scientifique : aucune subjectivité ni jugement de valeur personnel\n'
+    +'10. Format : prose continue uniquement. Aucun bullet point, aucune liste, aucun tiret, aucune numérotation\n'
+    +'11. Le texte produit doit être intégrable directement dans un mémoire universitaire sans modification majeure\n'
+    +'12. Assurer la cohérence logique et la fluidité maximale entre chaque phrase';
+
+  try{
+    var resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system:sysprompt,
+        messages:[{role:'user',content:userMsg}]
+      })
+    });
+    var d=await resp.json();
+    var txt=(d.content&&d.content[0]&&d.content[0].text)?d.content[0].text:'';
+    if(txt){
+      sw('done');
+      document.getElementById('secTag').textContent='§  '+secs[sec].toUpperCase()+'  ·  CONTENU '+cts[ct].toUpperCase();
+      var outEl=document.getElementById('outTxt');
+      outEl.innerHTML='';
+      var paras=txt.split(/\n\n+/).filter(function(p){return p.trim();});
+      paras.forEach(function(p,i){
+        var pd=document.createElement('p');
+        pd.textContent=p.trim();
+        pd.style.marginBottom=i<paras.length-1?'1.3rem':'0';
+        outEl.appendChild(pd);
+      });
+      var words=txt.trim().split(/\s+/).length;
+      document.getElementById('wcnt').innerHTML='<i class="ti ti-align-left" aria-hidden="true" style="font-size:12px;"></i>'+words+' mots&nbsp;&nbsp;<i class="ti ti-letter-case" aria-hidden="true" style="font-size:12px;"></i>'+txt.length+' caractères';
+      setActs(true);
+    }else{sw('emp');}
+  }catch(e){sw('emp');console.error(e);}
+
+  btn.disabled=false;btn.style.opacity='1';
+  btn.innerHTML='<i class="ti ti-wand" aria-hidden="true" style="font-size:15px;"></i> Générer le texte';
+}
+</script>
